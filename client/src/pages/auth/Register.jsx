@@ -5,7 +5,7 @@ import { useAuth, homeFor } from "../../context/AuthContext";
 import { errMsg } from "../../api/client";
 import AuthLayout from "./AuthLayout";
 
-const CUISINES = ["north indian", "south indian", "chinese", "italian", "biryani", "street food", "desserts", "healthy", "fast food", "cafe"];
+import { CUISINES } from "../../lib/vocab";
 const ROLES = [
   { id: "customer", emoji: "😋", label: "Hungry" },
   { id: "restaurant", emoji: "👩‍🍳", label: "Restaurant" },

@@ -9,6 +9,10 @@ import { notFound, errorHandler } from "./middleware/errorHandler.js";
 import { seed } from "./seed/seed.js";
 import User from "./models/User.js";
 import authRoutes from "./routes/auth.js";
+import restaurantRoutes from "./routes/restaurants.js";
+import menuRoutes from "./routes/menu.js";
+import orderRoutes from "./routes/orders.js";
+import driverRoutes from "./routes/driver.js";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -19,6 +23,10 @@ app.use(morgan("dev"));
 app.get("/api/health", (req, res) => res.json({ ok: true, time: new Date().toISOString() }));
 
 app.use("/api/auth", authRoutes);
+app.use("/api/restaurants", restaurantRoutes);
+app.use("/api/menu", menuRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/driver", driverRoutes);
 
 app.use("/api", notFound);
 app.use(errorHandler);

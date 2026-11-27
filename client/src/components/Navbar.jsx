@@ -31,9 +31,9 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-[1000] border-b border-stone-200/70 bg-white/80 backdrop-blur-lg">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-4 sm:px-6">
         <Link to="/" className="shrink-0">
-          <Logo />
+          <Logo compact />
         </Link>
 
         <nav className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
