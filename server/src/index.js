@@ -13,6 +13,7 @@ import restaurantRoutes from "./routes/restaurants.js";
 import menuRoutes from "./routes/menu.js";
 import orderRoutes from "./routes/orders.js";
 import driverRoutes from "./routes/driver.js";
+import groupRoutes from "./routes/group.js";
 
 const app = express();
 app.set("trust proxy", 1);
@@ -27,6 +28,7 @@ app.use("/api/restaurants", restaurantRoutes);
 app.use("/api/menu", menuRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/driver", driverRoutes);
+app.use("/api/group", groupRoutes);
 
 app.use("/api", notFound);
 app.use(errorHandler);

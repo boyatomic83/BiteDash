@@ -48,8 +48,9 @@ export function initSocket(httpServer) {
           const order = await Order.findById(room.slice(6)).populate("restaurant", "owner");
           if (order && isParticipant(order, socket.user)) socket.join(room);
         } else if (room.startsWith("group:")) {
-          const group = await GroupCart.findOne({ code: room.slice(6) }).select("members");
-          if (group?.members.some((m) => m.user.toString() === id)) socket.join(room);
+          const code = room.slice(6).toUpperCase();
+          const group = await GroupCart.findOne({ code }).select("members");
+          if (group?.members.some((m) => m.user.toString() === id)) socket.join(`group:${code}`);
         } else if (room === "drivers" && role === "driver") {
           socket.join(room);
         }

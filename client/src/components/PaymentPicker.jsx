@@ -3,9 +3,9 @@ const METHODS = [
   { id: "MOCK_ONLINE", emoji: "💳", title: "Pay online", text: "Mock payment, instantly marked paid" },
 ];
 
-export default function PaymentPicker({ value, onChange }) {
+export default function PaymentPicker({ value, onChange, stacked = false }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className={`grid gap-3 ${stacked ? "" : "sm:grid-cols-2"}`}>
       {METHODS.map((m) => (
         <button
           key={m.id}
