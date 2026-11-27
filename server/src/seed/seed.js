@@ -57,7 +57,7 @@ export async function seed({ quiet = false } = {}) {
     }));
     const subtotal = lines.reduce((s, l) => s + l.price * l.qty, 0);
 
-    const dayOffset = Math.floor((i / 80) * 14);
+    const dayOffset = Math.floor(Math.random() * 14);
     const placedAt = new Date(Date.now() - (dayOffset + 0.1) * 24 * 60 * MIN - rand(0, 10 * 60) * MIN);
     const acceptWait = rand(1, 3);
     const prep = Math.max(4, def.prepMedian + rand(-4, 4));
