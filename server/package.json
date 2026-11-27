@@ -1,0 +1,24 @@
+{
+  "name": "bitedash-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "seed": "node src/seed/run.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.5",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb-memory-server": "^11.4.0",
+    "mongoose": "^8.24.11",
+    "morgan": "^1.12.1",
+    "nanoid": "^5.1.16",
+    "socket.io": "^4.8.4",
+    "zod": "^3.25.76"
+  }
+}

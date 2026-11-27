@@ -1,0 +1,33 @@
+import "./config/env.js";
+import http from "node:http";
+import express from "express";
+import cors from "cors";
+import morgan from "morgan";
+import { connectDB } from "./config/db.js";
+import { initSocket } from "./socket/index.js";
+import { notFound, errorHandler } from "./middleware/errorHandler.js";
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.use(morgan("dev"));
+
+app.get("/api/health", (req, res) => res.json({ ok: true, time: new Date().toISOString() }));
+
+app.use("/api", notFound);
+app.use(errorHandler);
+
+const server = http.createServer(app);
+initSocket(server);
+
+const PORT = Number(process.env.PORT) || 5000;
+
+async function start() {
+  await connectDB();
+  server.listen(PORT, () => console.log(`[server] listening on http://localhost:${PORT}`));
+}
+
+start().catch((err) => {
+  console.error("[server] failed to start", err);
+  process.exit(1);
+});
