@@ -9,7 +9,7 @@ export default defineConfig({
     port: 5173,
     allowedHosts: [".app.github.dev", "localhost"],
     proxy: {
-      "/api": "http://localhost:5000",
+      "/api": { target: "http://localhost:5000", xfwd: true },
       "/socket.io": { target: "http://localhost:5000", ws: true },
     },
   },
