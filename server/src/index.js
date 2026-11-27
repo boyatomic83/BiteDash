@@ -6,13 +6,19 @@ import morgan from "morgan";
 import { connectDB } from "./config/db.js";
 import { initSocket } from "./socket/index.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
+import { seed } from "./seed/seed.js";
+import User from "./models/User.js";
+import authRoutes from "./routes/auth.js";
 
 const app = express();
+app.set("trust proxy", 1);
 app.use(cors());
 app.use(express.json());
 app.use(morgan("dev"));
 
 app.get("/api/health", (req, res) => res.json({ ok: true, time: new Date().toISOString() }));
+
+app.use("/api/auth", authRoutes);
 
 app.use("/api", notFound);
 app.use(errorHandler);
@@ -23,7 +29,11 @@ initSocket(server);
 const PORT = Number(process.env.PORT) || 5000;
 
 async function start() {
-  await connectDB();
+  const inMemory = await connectDB();
+  if (inMemory || !(await User.exists({}))) {
+    console.log("[seed] seeding demo data...");
+    await seed();
+  }
   server.listen(PORT, () => console.log(`[server] listening on http://localhost:${PORT}`));
 }
 

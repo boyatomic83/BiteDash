@@ -10,4 +10,46 @@
   --color-brand-500: #f97316;
   --color-brand-600: #ea580c;
   --color-brand-700: #c2410c;
+  --color-ink: #1c1917;
+  --animate-fade-up: fade-up 0.35s ease-out both;
+  --animate-pop: pop 0.25s ease-out both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.9); }
+    60% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
 }
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-stone-50 text-ink antialiased; }
+  ::selection { @apply bg-brand-200; }
+}
+
+@utility btn-base {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+    active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary { @apply btn-base bg-brand-500 text-white shadow-sm shadow-brand-500/30 hover:bg-brand-600; }
+@utility btn-dark { @apply btn-base bg-stone-900 text-white hover:bg-stone-800; }
+@utility btn-ghost { @apply btn-base bg-white text-stone-700 ring-1 ring-stone-200 hover:bg-stone-50 hover:ring-stone-300; }
+@utility btn-soft { @apply btn-base bg-brand-50 text-brand-700 hover:bg-brand-100; }
+@utility btn-danger { @apply btn-base bg-white text-red-600 ring-1 ring-red-200 hover:bg-red-50; }
+@utility btn-sm { @apply px-3! py-1.5! text-xs! rounded-lg!; }
+@utility card { @apply rounded-2xl bg-white ring-1 ring-stone-200/70 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.08)]; }
+@utility input {
+  @apply w-full rounded-xl border-0 bg-white px-3.5 py-2.5 text-sm ring-1 ring-stone-200 placeholder:text-stone-400
+    focus:outline-none focus:ring-2 focus:ring-brand-400;
+}
+@utility label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-stone-500; }
+@utility pill { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+@utility page { @apply mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8; }
+@utility h1 { @apply text-2xl font-extrabold tracking-tight sm:text-3xl; }
+@utility skeleton { @apply animate-pulse rounded-xl bg-stone-200/70; }
+
+.leaflet-container { font-family: inherit; border-radius: 1rem; }
+.leaflet-div-icon { background: transparent; border: none; }
