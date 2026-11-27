@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { MapContainer, TileLayer, Marker, Polyline, Tooltip, useMap } from "react-leaflet";
 import L from "leaflet";
 
@@ -18,6 +18,67 @@ const ICONS = {
   home: pin("🏠", "#0ea5e9"),
   driver: pin("🛵", "#10b981", true),
 };
+
+// Tile providers, tried in order (both key-free). Esri's CDN doesn't throttle shared dev domains
+// like *.app.github.dev the way the volunteer-run OSM tile servers can; OSM is the fallback.
+const TILES = [
+  {
+    url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    subdomains: "",
+    attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
+  },
+  {
+    url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    subdomains: "",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  },
+];
+
+// Switches to the next provider if tiles keep failing; reports when nothing works.
+function Tiles({ onAllFailed, onLoaded }) {
+  const [idx, setIdx] = useState(0);
+  const errors = useRef(0);
+  const t = TILES[idx];
+  return (
+    <TileLayer
+      key={idx}
+      url={t.url}
+      subdomains={t.subdomains || "abc"}
+      maxZoom={19}
+      attribution={t.attribution}
+      eventHandlers={{
+        tileload: () => {
+          errors.current = 0;
+          onLoaded();
+        },
+        tileerror: () => {
+          errors.current += 1;
+          if (errors.current < 4) return;
+          errors.current = 0;
+          if (idx < TILES.length - 1) setIdx(idx + 1);
+          else onAllFailed();
+        },
+      }}
+    />
+  );
+}
+
+// Leaflet measures its container once; re-measure when the layout changes (prevents grey/partial maps).
+function AutoResize() {
+  const map = useMap();
+  useEffect(() => {
+    const el = map.getContainer();
+    const fix = () => map.invalidateSize();
+    const timers = [100, 400, 1000].map((ms) => setTimeout(fix, ms));
+    const ro = new ResizeObserver(fix);
+    ro.observe(el);
+    return () => {
+      timers.forEach(clearTimeout);
+      ro.disconnect();
+    };
+  }, [map]);
+  return null;
+}
 
 function FitBounds({ points }) {
   const map = useMap();
@@ -40,12 +101,14 @@ export default function LiveMap({ restaurant, customer, driver, className = "h-8
     [restaurant?.lat, customer?.lat, fitOnDriver, !!driver, fitKey]
   );
   const center = restaurant || customer || driver || { lat: 12.9352, lng: 77.6245 };
+  const [tileState, setTileState] = useState("loading"); // loading | ok | failed
 
   return (
     <div className={`relative overflow-hidden rounded-2xl ring-1 ring-stone-200 ${className}`}>
       <style>{"@keyframes ping{75%,100%{transform:scale(1.8);opacity:0}} .driver-marker{transition:transform 1.8s linear}"}</style>
-      <MapContainer center={[center.lat, center.lng]} zoom={14} scrollWheelZoom={false} className="h-full w-full">
-        <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+      <MapContainer center={[center.lat, center.lng]} zoom={14} scrollWheelZoom={false} className="h-full w-full bg-stone-100">
+        <Tiles onLoaded={() => tileState !== "ok" && setTileState("ok")} onAllFailed={() => setTileState("failed")} />
+        <AutoResize />
         {restaurant && customer && (
           <Polyline positions={[[restaurant.lat, restaurant.lng], [customer.lat, customer.lng]]} pathOptions={{ color: "#f97316", weight: 4, dashArray: "8 10", opacity: 0.8 }} />
         )}
@@ -66,6 +129,11 @@ export default function LiveMap({ restaurant, customer, driver, className = "h-8
         )}
         <FitBounds points={fitPoints} />
       </MapContainer>
+      {tileState === "failed" && (
+        <div className="pointer-events-none absolute inset-x-3 top-3 z-[500] rounded-xl bg-white/95 px-3 py-2 text-xs font-semibold text-stone-600 shadow">
+          Map tiles couldn't load on this network. Live positions still update.
+        </div>
+      )}
     </div>
   );
 }
