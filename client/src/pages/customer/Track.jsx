@@ -73,7 +73,7 @@ export default function Track() {
                 <div className="text-right">
                   <div className="text-xs font-semibold uppercase tracking-wide text-stone-400">Arriving in</div>
                   <div key={`${order.eta.low}-${order.eta.high}`} className="animate-pop text-3xl font-extrabold tracking-tight text-emerald-600 sm:text-4xl">
-                    {order.eta.low}–{order.eta.high}
+                    {order.eta.low === order.eta.high ? order.eta.low : `${order.eta.low}–${order.eta.high}`}
                     <span className="ml-1 text-base font-bold text-stone-400">min</span>
                   </div>
                   <EtaBadge eta={order.eta} prefix="Live · " className="mt-1 justify-end" />
@@ -160,6 +160,7 @@ export default function Track() {
             restaurant={order.restaurant?.position}
             customer={order.deliveryPosition}
             driver={order.driver && live ? order.driver.position : null}
+            fitKey={order.status}
           />
           <div className="mt-3 flex justify-center gap-4 text-xs font-semibold text-stone-500">
             <span>🍳 Restaurant</span>

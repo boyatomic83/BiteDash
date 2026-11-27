@@ -42,7 +42,7 @@ export const softGradient = (cuisine) => {
 export const rupee = (n) => `₹${Math.round(Number(n) || 0).toLocaleString("en-IN")}`;
 
 export const initials = (name = "") =>
-  name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
+  name.replace(/[^\p{L}\s]/gu, "").split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
 
 const AVATAR_COLORS = ["#f97316", "#8b5cf6", "#0ea5e9", "#10b981", "#ec4899", "#eab308", "#6366f1", "#14b8a6"];
 export const avatarColor = (seed = "") => {
@@ -50,5 +50,7 @@ export const avatarColor = (seed = "") => {
   for (const ch of String(seed)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   return AVATAR_COLORS[h % AVATAR_COLORS.length];
 };
+
+export const etaText = (eta) => (!eta ? "" : eta.low === eta.high ? `${eta.low} min` : `${eta.low}–${eta.high} min`);
 
 export const titleCase = (s = "") => s.replace(/\b\w/g, (c) => c.toUpperCase());

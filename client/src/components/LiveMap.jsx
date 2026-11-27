@@ -32,12 +32,12 @@ function FitBounds({ points }) {
 }
 
 // restaurant/customer/driver: { lat, lng } or null. Driver marker moves smoothly as props change.
-export default function LiveMap({ restaurant, customer, driver, className = "h-80", fitOnDriver = false }) {
+export default function LiveMap({ restaurant, customer, driver, className = "h-80", fitOnDriver = false, fitKey = "" }) {
   const fitPoints = useMemo(
     () => [restaurant, customer, fitOnDriver ? null : driver].filter(Boolean),
     // Only refit on first appearance of the driver, not every move.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [restaurant?.lat, customer?.lat, fitOnDriver, !!driver]
+    [restaurant?.lat, customer?.lat, fitOnDriver, !!driver, fitKey]
   );
   const center = restaurant || customer || driver || { lat: 12.9352, lng: 77.6245 };
 

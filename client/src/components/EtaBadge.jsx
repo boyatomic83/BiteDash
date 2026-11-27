@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { etaText } from "../lib/visuals";
 
 // Shows "24–29 min" and a "How is this calculated?" popover with the breakdown.
 export default function EtaBadge({ eta, size = "md", prefix = "", explain = true, className = "" }) {
@@ -18,7 +19,7 @@ export default function EtaBadge({ eta, size = "md", prefix = "", explain = true
           <path d="M12 9v4l2.5 2M9 2h6" strokeLinecap="round" />
         </svg>
         {prefix}
-        {eta.minutes === 0 && !eta.high ? "Delivered" : `${eta.low}–${eta.high} min`}
+        {eta.minutes === 0 && !eta.high ? "Delivered" : etaText(eta)}
       </span>
       {explain && (
         <button

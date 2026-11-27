@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import api from "../api/client";
 import { STATUS_LABEL } from "./OrderStatusBar";
+import { etaText } from "../lib/visuals";
 
 export default function ActiveOrderBanner() {
   const { data } = useQuery({
@@ -30,7 +31,7 @@ export default function ActiveOrderBanner() {
           </div>
           {o.eta && o.status !== "DELIVERED" && (
             <span className="text-sm font-bold text-brand-300">
-              {o.eta.low}–{o.eta.high} min
+              {etaText(o.eta)}
             </span>
           )}
           <span className="text-sm font-semibold">Track →</span>
